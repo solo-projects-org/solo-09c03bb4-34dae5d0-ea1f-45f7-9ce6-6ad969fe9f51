@@ -1,0 +1,14 @@
+services:
+  gw-radius:
+    build: .
+    image: gw-radius:local
+    ports:
+      - "8000:8000"
+    environment:
+      GW_RADIUS_DB: /data/gw_radius.sqlite3
+    volumes:
+      - gw-data:/data
+    restart: unless-stopped
+
+volumes:
+  gw-data:
